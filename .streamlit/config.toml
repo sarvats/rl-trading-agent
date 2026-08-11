@@ -1,0 +1,104 @@
+# Visual theme.
+#
+# This file deliberately COMMITS to a dark theme. Streamlit's config supports
+# exactly one theme - there is no [theme.dark] / [theme.light] scoping - so
+# following the viewer's OS preference would mean giving up control of every
+# color token below. For a research artifact the fixed look is worth more than
+# the preference-following, so theme.base is pinned and app.py's palette()
+# returns the matching chart colors unconditionally.
+#
+# Palette is a warm charcoal rather than the usual cold slate: #141210 through
+# #f2efe9 all carry a slight yellow bias, which is what keeps it from reading as
+# a default dark mode. One accent (amber #e8b34a) does the UI chrome AND the
+# hero data series, so the page has a single color idea rather than a scheme.
+
+[theme]
+base = "dark"
+
+# --- Surfaces ----------------------------------------------------------------
+backgroundColor = "#141210"
+secondaryBackgroundColor = "#1c1917"
+borderColor = "#2b2724"
+dataframeBorderColor = "#2b2724"
+dataframeHeaderBackgroundColor = "#1c1917"
+codeBackgroundColor = "#1c1917"
+
+# --- Ink ---------------------------------------------------------------------
+textColor = "#f2efe9"
+linkColor = "#e8b34a"
+linkUnderline = false
+
+# --- Accent ------------------------------------------------------------------
+# Amber, not blue. Blue-on-dark is the default look for every generated
+# dashboard; amber against warm charcoal is the whole visual signature here.
+primaryColor = "#e8b34a"
+
+# --- Type --------------------------------------------------------------------
+# Editorial pairing: a display serif for headings against a neutral UI sans,
+# with a mono reserved for figures. Self-hosted from static/ so the app renders
+# identically offline - no CDN dependency at view time.
+font = "Inter"
+headingFont = "Instrument Serif"
+codeFont = "JetBrains Mono"
+
+baseFontSize = 15
+baseFontWeight = 400
+
+# Instrument Serif ships a single 400 weight. Asking for 700 here would make the
+# browser synthesize a faux-bold, which smears the letterforms - so h1/h2/h3 all
+# stay at the weight the font actually has, and hierarchy comes from size.
+headingFontWeights = [400, 400, 400]
+headingFontSizes = ["3.1rem", "1.9rem", "1.25rem"]
+
+# Small radii. Pill-shaped everything is a tell; near-square corners read
+# technical, which is what this app is.
+baseRadius = "0.25rem"
+buttonRadius = "0.25rem"
+showWidgetBorder = true
+showSidebarBorder = true
+
+# Same categorical order the Plotly charts use, so st.line_chart matches.
+# Slot 1 is the amber hero, slot 2 the deliberately-subordinate baseline grey.
+chartCategoricalColors = ["#e8b34a", "#6f6a62", "#4cc9d9", "#4ade80", "#f87171", "#c4a3f0", "#7d9a4e", "#e07a5f"]
+chartSequentialColors = ["#1c1917", "#2f2a22", "#46402f", "#5f563a", "#7a6d44", "#96854d", "#b39d55", "#cfb65c", "#e8b34a"]
+
+# --- Sidebar -----------------------------------------------------------------
+# Darker than the canvas so it reads as chrome rather than as more page.
+[theme.sidebar]
+backgroundColor = "#0e0d0b"
+secondaryBackgroundColor = "#1c1917"
+borderColor = "#2b2724"
+baseRadius = "0.25rem"
+buttonRadius = "0.25rem"
+
+# --- Self-hosted fonts -------------------------------------------------------
+# Variable fonts: the "100 900" weight range is passed through to the CSS
+# @font-face descriptor, so one file covers every weight the UI asks for.
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/inter-var.woff2"
+weight = "100 900"
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Instrument Serif"
+url = "app/static/fonts/instrument-serif-400.woff2"
+weight = "400"
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Instrument Serif"
+url = "app/static/fonts/instrument-serif-400-italic.woff2"
+weight = "400"
+style = "italic"
+
+[[theme.fontFaces]]
+family = "JetBrains Mono"
+url = "app/static/fonts/jetbrains-mono-var.woff2"
+weight = "100 800"
+style = "normal"
+
+[server]
+headless = true
+# Serves ./static at /app/static/ - required for the fontFaces URLs above.
+enableStaticServing = true

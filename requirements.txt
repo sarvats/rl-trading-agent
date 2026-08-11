@@ -1,0 +1,20 @@
+# Core RL
+stable_baselines3==2.7.1
+gymnasium==1.1.1
+torch==2.8.0
+
+# Data
+yfinance==1.2.0
+pandas==2.3.3
+numpy==2.0.2
+
+# Dashboard
+streamlit==1.50.0
+plotly==6.9.0
+
+# CLI plotting (evaluate_agent.py / stock_env.plot_performance)
+matplotlib==3.9.4
+seaborn==0.13.2
+
+# Training curves
+tensorboard==2.20.0

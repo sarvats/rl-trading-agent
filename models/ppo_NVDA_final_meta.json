@@ -1,0 +1,7 @@
+{
+  "ticker": "NVDA",
+  "train_start": "2018-01-01",
+  "train_end": "2025-07-03",
+  "test_start": "2025-07-30",
+  "total_timesteps": 200000
+}

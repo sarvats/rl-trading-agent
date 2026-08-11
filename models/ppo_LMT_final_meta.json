@@ -1,0 +1,7 @@
+{
+  "ticker": "LMT",
+  "train_start": "2018-01-01",
+  "train_end": "2023-12-31",
+  "test_start": "2024-01-01",
+  "total_timesteps": 100000
+}

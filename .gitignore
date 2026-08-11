@@ -1,0 +1,17 @@
+# Claude Code local settings
+.claude/
+
+# Python virtual environment
+venv/
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Training run logs (regenerated on every train; final models are kept)
+models/tensorboard_*/
+models/ppo_*_logs/
+models/*_eval_log.monitor.csv
+
+# macOS
+.DS_Store
